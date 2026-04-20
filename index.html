@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rePurpose — Your Favorite Secondhand Marketplace</title>
+  <meta name="description"
+    content="A premium P2P secondhand marketplace in the Philippines. Buy and sell pre-loved items with ease, reduce waste, and find unique deals.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23000000'/><path d='M50 20 L65 45 H35Z M30 55 L50 80 L20 80Z M70 55 L80 80 L50 80Z' fill='white'/></svg>">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#landing" class="navbar-brand">
+        <div class="logo-icon">
+          <i data-lucide="recycle" style="width:20px;height:20px;"></i>
+        </div>
+        <span class="brand-text">re<span class="brand-primary">Purpose</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#landing" data-page="landing">Home</a>
+        <a href="#marketplace" data-page="marketplace">Marketplace</a>
+        <a href="#sell" data-page="sell">Sell</a>
+        <a href="#impact" data-page="impact">Sustainability</a>
+        <a href="#dashboard" onclick="filterDashboard('pending')" data-page="dashboard"
+          style="position:relative;">Pending <span id="topPendingBadge" class="badge-count"
+            style="display:none;position:absolute;top:-8px;right:-12px;background:var(--primary-600);color:white;padding:1px 5px;border-radius:10px;font-size:0.65rem;">0</span></a>
+        <a href="#dashboard" data-page="dashboard">My Shop</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span>
+      </button>
+      <div class="nav-right" style="margin-left:auto;">
+        <button class="nav-icon-btn" onclick="toggleCart()" style="position:relative; margin-right: 15px;">
+          <i data-lucide="shopping-cart" style="width:22px;height:22px;"></i>
+          <span id="cartBadgeCount" class="cart-badge" style="display:none;">0</span>
+        </button>
+        <!-- Auth buttons -->
+        <button class="btn btn-sm" id="loginBtn" onclick="showLoginModal()"
+          style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);">Sign In</button>
+        <div id="userMenu" style="display:none;align-items:center;gap:10px;">
+          <span style="color:#fff;font-size:.85rem;font-weight:600;" id="userNameDisplay"></span>
+          <button class="btn btn-sm" onclick="handleSignOut()"
+            style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:6px 14px;">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+     PAGE 1: LANDING
+     ================================================================ -->
+  <div class="page active" id="page-landing">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Individual Secondhand Marketplace
+          </div>
+          <h1>Your Favorite <span class="gradient-text">Secondhand</span> Finds</h1>
+          <p>The easiest way to buy and sell pre-loved items. Turn your unused stuff into cash,
+            and find great deals from individuals across the Philippines.</p>
+          <div class="hero-buttons">
+            <a href="#marketplace" class="btn btn-primary btn-lg">Explore Marketplace</a>
+            <a href="#sell" class="btn btn-secondary btn-lg">Start Selling</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <h3>24,000+</h3>
+              <p>Items Listed</p>
+            </div>
+            <div class="hero-stat">
+              <h3>₱48M</h3>
+              <p>Value Recovered</p>
+            </div>
+            <div class="hero-stat">
+              <h3>15,000+</h3>
+              <p>Active Sellers</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="hero_illustration.png"
+            alt="Circular economy illustration showing surplus to listing to purchase to reuse cycle" />
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <h2 class="section-title text-center">How It Works</h2>
+        <p class="section-subtitle text-center mx-auto">Four simple steps to turn surplus into value — whether you're a
+          corporation clearing a warehouse or an individual looking for deals.</p>
+        <div class="steps-grid">
+          <div class="step-card animate-in animate-delay-1">
+            <div class="step-number">1</div>
+            <h3>List Pre-loved Items</h3>
+            <p>Snap a photo, set your price, and list it in seconds. Selling your unused items has never been easier.
+            </p>
+          </div>
+          <div class="step-card animate-in animate-delay-2">
+            <div class="step-number">2</div>
+            <h3>Chat with Buyers</h3>
+            <p>Interested buyers will message you. Negotiate prices and arrange for delivery or pickup easily.</p>
+          </div>
+          <div class="step-card animate-in animate-delay-3">
+            <div class="step-number">3</div>
+            <h3>Safe Payment</h3>
+            <p>Our secure system ensures you get paid on time. Choose from various local payment methods.</p>
+          </div>
+          <div class="step-card animate-in animate-delay-4">
+            <div class="step-number">4</div>
+            <h3>Declutter & Earn</h3>
+            <p>Give your items a second home, make some extra cash, and help the planet by reducing waste.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Listings Carousel -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="flex justify-between items-center" style="flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2 class="section-title">Featured Pre-loved Items</h2>
+            <p class="section-subtitle">Hot deals from verified sellers — grab them before they're gone.</p>
+          </div>
+          <div class="carousel-nav-group">
+            <button class="carousel-arrow" onclick="scrollCarousel('featuredCarousel', -1)"><i
+                data-lucide="chevron-left" style="width:20px;height:20px;"></i></button>
+            <button class="carousel-arrow" onclick="scrollCarousel('featuredCarousel', 1)"><i
+                data-lucide="chevron-right" style="width:20px;height:20px;"></i></button>
+            <a href="#marketplace" class="btn btn-outline-primary btn-sm">View All <i data-lucide="arrow-right"
+                style="width:14px;height:14px;"></i></a>
+          </div>
+        </div>
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="featuredCarousel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Stories Carousel -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="flex justify-between items-center" style="flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2 class="section-title">Community Stories</h2>
+            <p class="section-subtitle">See how individuals across the Philippines are turning their clutter into joy.
+            </p>
+          </div>
+          <div class="carousel-nav-group">
+            <button class="carousel-arrow" onclick="scrollCarousel('storiesCarousel', -1)"><i data-lucide="chevron-left"
+                style="width:20px;height:20px;"></i></button>
+            <button class="carousel-arrow" onclick="scrollCarousel('storiesCarousel', 1)"><i data-lucide="chevron-right"
+                style="width:20px;height:20px;"></i></button>
+          </div>
+        </div>
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="storiesCarousel">
+            <div class="story-card">
+              <div class="story-card-avatar" style="background:var(--orange-500);">AM</div>
+              <div class="story-card-stars">★★★★★</div>
+              <h3>Decluttering Journey</h3>
+              <p>"I sold 15 items in my first week! It's so easy to list and the buyers are very friendly."</p>
+              <span class="story-author">— Alex M., Metro Manila</span>
+            </div>
+            <div class="story-card">
+              <div class="story-card-avatar" style="background:var(--blue-500);">MS</div>
+              <div class="story-card-stars">★★★★★</div>
+              <h3>Found My Dream Camera</h3>
+              <p>"I found a vintage camera that I've been looking for for years. Such a great community!"</p>
+              <span class="story-author">— Mia S., Cebu</span>
+            </div>
+            <div class="story-card">
+              <div class="story-card-avatar" style="background:var(--amber-500);">KP</div>
+              <div class="story-card-stars">★★★★★</div>
+              <h3>Eco-Friendly Living</h3>
+              <p>"rePurpose helped me furnish my new apartment entirely with pre-loved items. Sustainable and
+                affordable!"</p>
+              <span class="story-author">— Kevin P., Davao</span>
+            </div>
+            <div class="story-card">
+              <div class="story-card-avatar" style="background:var(--orange-600);">LB</div>
+              <div class="story-card-stars">★★★★☆</div>
+              <h3>Great Side Hustle</h3>
+              <p>"I turned my closet purge into ₱12,000 in just two weeks. Now I sell regularly every month!"</p>
+              <span class="story-author">— Lola B., Pampanga</span>
+            </div>
+            <div class="story-card">
+              <div class="story-card-avatar" style="background:var(--blue-600);">GR</div>
+              <div class="story-card-stars">★★★★★</div>
+              <h3>Thrifting Heaven</h3>
+              <p>"The quality of items on rePurpose is amazing. I got a barely-used Dyson for 60% off retail!"</p>
+              <span class="story-author">— Gab R., Laguna</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Environmental Impact -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title text-center">Environmental Impact</h2>
+        <p class="section-subtitle text-center mx-auto">Every transaction on rePurpose contributes to a more
+          sustainable future.</p>
+        <div class="impact-grid">
+          <div class="impact-card animate-in animate-delay-1">
+            <div class="icon primary"><i data-lucide="recycle" style="width:26px;height:26px;"></i></div>
+            <div class="counter" data-target="24000">0</div>
+            <p>Items Reused</p>
+          </div>
+          <div class="impact-card animate-in animate-delay-2">
+            <div class="icon blue"><i data-lucide="leaf" style="width:26px;height:26px;"></i></div>
+            <div class="counter" data-target="150">0</div>
+            <p>Tons of Carbon Saved</p>
+          </div>
+          <div class="impact-card animate-in animate-delay-3">
+            <div class="icon primary"><i data-lucide="coins" style="width:26px;height:26px;"></i></div>
+            <div class="counter" data-target="12" data-prefix="₱" data-suffix="M">0</div>
+            <p>Earned by Sellers</p>
+          </div>
+          <div class="impact-card animate-in animate-delay-4">
+            <div class="icon blue"><i data-lucide="store" style="width:26px;height:26px;"></i></div>
+            <div class="counter" data-target="2100">0</div>
+            <p>Small Businesses Supported</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-bottom:80px;">
+      <div class="cta-section">
+        <h2>Join Our Growing Community of Recyclers</h2>
+        <p>Connect with thousands of individuals already using rePurpose to extend the life of their pre-loved items.
+        </p>
+        <div class="flex gap-16" style="justify-content:center;">
+          <a href="#sell" class="btn btn-lg">Start Selling</a>
+          <a href="#marketplace" class="btn btn-lg"
+            style="background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);">Browse Marketplace</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>rePurpose</h3>
+            <p>A secondhand marketplace connecting individuals to buy and sell pre-loved items across the Philippines.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Browse</h4>
+            <a href="#marketplace">All Items</a>
+            <a href="#marketplace">Fashion</a>
+            <a href="#marketplace">Electronics</a>
+            <a href="#marketplace">Home & Living</a>
+          </div>
+          <div class="footer-col">
+            <h4>For Sellers</h4>
+            <a href="#sell">Sell an Item</a>
+            <a href="#dashboard">My Shop</a>
+            <a href="#">Selling Guide</a>
+            <a href="#">Support</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#impact">Impact Report</a>
+            <a href="#">Contact</a>
+            <a href="#">Blog</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 rePurpose. All rights reserved.</span>
+          <span>Built for the circular economy</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================================================================
+     PAGE 2: MARKETPLACE
+     ================================================================ -->
+  <div class="page" id="page-marketplace">
+    <div class="marketplace-header">
+      <div class="container">
+        <h1><i data-lucide="store"
+            style="width:28px;height:28px;display:inline;vertical-align:middle;margin-right:10px;"></i>Secondhand
+          Marketplace</h1>
+        <p>Find pre-loved treasures from individuals across the Philippines.</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="marketplace-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar">
+          <details class="filter-group">
+            <summary>Category</summary>
+            <div class="filter-content">
+              <label><input type="checkbox" value="fashion" class="cat-filter" checked> Fashion</label>
+              <label><input type="checkbox" value="electronics" class="cat-filter" checked> Electronics</label>
+              <label><input type="checkbox" value="home-living" class="cat-filter" checked> Home & Living</label>
+              <label><input type="checkbox" value="hobbies" class="cat-filter" checked> Hobbies</label>
+            </div>
+          </details>
+
+          <details class="filter-group">
+            <summary>Price Range</summary>
+            <div class="filter-content">
+              <input type="range" min="0" max="100000" value="100000" id="priceRange" step="1000">
+              <div class="price-display">
+                <span>₱0</span>
+                <span id="priceValue">₱100,000</span>
+              </div>
+            </div>
+          </details>
+
+          <details class="filter-group">
+            <summary>Location</summary>
+            <div class="filter-content">
+              <select id="locationFilter">
+                <option value="all">All Locations</option>
+                <option value="metro-manila">Metro Manila</option>
+                <option value="cebu">Cebu</option>
+                <option value="davao">Davao</option>
+                <option value="pampanga">Pampanga</option>
+                <option value="laguna">Laguna</option>
+              </select>
+            </div>
+          </details>
+
+          <details class="filter-group">
+            <summary>Item Condition</summary>
+            <div class="filter-content">
+              <label><input type="checkbox" value="Brand New" class="cond-filter" checked> Brand New</label>
+              <label><input type="checkbox" value="Like New" class="cond-filter" checked> Like New</label>
+              <label><input type="checkbox" value="Gently Used" class="cond-filter" checked> Gently Used</label>
+              <label><input type="checkbox" value="Used" class="cond-filter" checked> Used</label>
+            </div>
+          </details>
+
+          <button class="btn btn-primary" style="width:100%; margin-top: 16px;" onclick="applyFilters()">Apply
+            Filters</button>
+        </aside>
+
+        <!-- Product Grid -->
+        <div>
+          <div class="marketplace-toolbar-container">
+            <div class="search-composite">
+              <div class="search-input-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" id="marketplaceSearch" placeholder="Search for an item" oninput="handleSearch()">
+              </div>
+              <div class="search-divider"></div>
+              <div class="search-location-wrapper">
+                <i data-lucide="map-pin"></i>
+                <select id="toolbarLocation" onchange="handleSearch()">
+                  <option value="all">All of the Philippines</option>
+                  <option value="metro-manila">Metro Manila</option>
+                  <option value="cebu">Cebu</option>
+                </select>
+              </div>
+              <button class="search-submit-btn" onclick="applyFilters()">Search</button>
+            </div>
+            <div class="marketplace-breadcrumbs">
+              <a href="#landing">Home</a> <i data-lucide="chevron-right"></i> <span>Marketplace</span>
+            </div>
+            <div class="marketplace-sub-toolbar">
+              <span class="result-count" id="resultCount">Showing 15 listings</span>
+              <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+                <option value="newest">Sort: Newest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A-Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="product-grid" id="productGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     PAGE 3: SELLER DASHBOARD
+     ================================================================ -->
+  <div class="page" id="page-dashboard">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div style="margin-bottom:24px;">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:4px;">My Shop</h3>
+          <p style="font-size:.82rem;color:var(--text-secondary);">Manage your listings</p>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="active"><span class="nav-icon"><i data-lucide="layout-dashboard"
+                style="width:18px;height:18px;"></i></span> Overview</a>
+          <a href="javascript:void(0)" onclick="filterDashboard('pending')" id="sidebarPendingTab"><span
+              class="nav-icon"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></span>
+            Pending Verification</a>
+          <a href="#"><span class="nav-icon"><i data-lucide="package" style="width:18px;height:18px;"></i></span>
+            Inventory</a>
+          <a href="#"><span class="nav-icon"><i data-lucide="clipboard-list" style="width:18px;height:18px;"></i></span>
+            Orders</a>
+          <a href="#"><span class="nav-icon"><i data-lucide="trending-up" style="width:18px;height:18px;"></i></span>
+            Analytics</a>
+          <a href="#"><span class="nav-icon"><i data-lucide="message-square" style="width:18px;height:18px;"></i></span>
+            Messages</a>
+          <a href="#"><span class="nav-icon"><i data-lucide="star" style="width:18px;height:18px;"></i></span>
+            Reviews</a>
+          <a href="#"><span class="nav-icon"><i data-lucide="settings" style="width:18px;height:18px;"></i></span>
+            Settings</a>
+        </nav>
+      </aside>
+      <main class="dashboard-main">
+        <div class="dashboard-header">
+          <div class="profile-section">
+            <div class="profile-avatar">
+              <i data-lucide="user" style="width:32px;height:32px;"></i>
+            </div>
+            <div class="profile-info">
+              <h1>Juan Dela Cruz</h1>
+              <p>Top Rated Seller • Joined Mar 2026</p>
+            </div>
+          </div>
+          <div class="dashboard-actions">
+            <button class="btn btn-secondary btn-sm"><i data-lucide="settings" style="width:15px;height:15px;"></i>
+              Settings</button>
+            <a href="#sell" class="btn btn-primary btn-sm"><i data-lucide="plus" style="width:15px;height:15px;"></i>
+              New Listing</a>
+          </div>
+        </div>
+
+        <div class="dashboard-tabs"
+          style="display:flex;gap:20px;margin-bottom:24px;border-bottom:1px solid var(--gray-200);padding-bottom:12px;">
+          <button class="tab-btn active" onclick="filterDashboard('active')">Active Listings</button>
+          <button class="tab-btn" onclick="filterDashboard('pending')">Pending Approval <span id="pendingBadge"
+              class="badge-count"
+              style="display:none;background:var(--primary-600);color:white;padding:2px 6px;border-radius:10px;font-size:0.7rem;margin-left:4px;">0</span></button>
+          <button class="tab-btn" onclick="filterDashboard('draft')">Drafts</button>
+        </div>
+
+        <div id="pendingAlertSection"
+          style="display:none; margin-bottom: 24px; padding: 16px; background: #fffbeb; border: 1px solid #fef3c7; border-radius: 12px; align-items: center; gap: 12px;">
+          <i data-lucide="alert-circle" style="color: #d97706; width: 24px; height: 24px;"></i>
+          <div>
+            <h4 style="color: #92400e; font-weight: 700; margin-bottom: 2px;">Items Pending Approval</h4>
+            <p style="color: #b45309; font-size: 0.85rem;">Some of your items are being reviewed by our team. These will
+              be live once approved.</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="label">Active Listings</span>
+              <div class="icon" style="background:var(--primary-50);color:var(--primary-600);"><i data-lucide="package"
+                  style="width:20px;height:20px;"></i></div>
+            </div>
+            <div class="value">47</div>
+            <div class="change positive">↑ 12% from last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="label">Total Sales</span>
+              <div class="icon" style="background:var(--blue-50);color:var(--blue-600);"><i data-lucide="coins"
+                  style="width:20px;height:20px;"></i></div>
+            </div>
+            <div class="value">₱284K</div>
+            <div class="change positive">↑ 23% from last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="label">Items Sold</span>
+              <div class="icon" style="background:#fffbeb;color:var(--amber-500);"><i data-lucide="shopping-cart"
+                  style="width:20px;height:20px;"></i></div>
+            </div>
+            <div class="value">132</div>
+            <div class="change positive">↑ 8% from last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="label">Pending Orders</span>
+              <div class="icon" style="background:var(--gray-100);color:var(--gray-600);"><i data-lucide="clock"
+                  style="width:20px;height:20px;"></i></div>
+            </div>
+            <div class="value">8</div>
+            <div class="change negative">3 new today</div>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-container">
+          <h3>Revenue Over Time</h3>
+          <canvas id="revenueChart" height="280"></canvas>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3>Recent Inventory</h3>
+            <button class="btn btn-sm btn-outline-primary">View All</button>
+          </div>
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+          </table>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3>Recent Orders</h3>
+            <button class="btn btn-sm btn-outline-primary">View All</button>
+          </div>
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Buyer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     PAGE 4: SELL AN ITEM
+     ================================================================ -->
+  <div class="page" id="page-sell">
+    <div class="container">
+      <div class="sell-page-inner">
+        <h1>Sell Your Pre-loved Item</h1>
+        <p>Fill out the details below to create a listing. Turn your unused items into cash and give them a second life.
+        </p>
+
+        <form id="sellForm" onsubmit="handleSubmit(event)">
+          <!-- Image Upload -->
+          <div class="form-card">
+            <h3>Upload Images</h3>
+            <div class="image-upload" id="imageUpload" onclick="document.getElementById('fileInput').click()"
+              style="cursor:pointer;">
+              <input type="file" id="fileInput" accept="image/*" multiple style="display:none;"
+                onchange="handleFileUpload(event)">
+              <div class="upload-icon"><i data-lucide="cloud-upload"
+                  style="width:40px;height:40px;color:var(--gray-400);"></i></div>
+              <p>Drag and drop your images here, or <span class="browse-link"
+                  style="color:var(--gray-900);font-weight:600;text-decoration:underline;">browse files</span></p>
+              <p style="font-size:.78rem;color:var(--gray-400);margin-top:8px;">Supports JPG, PNG, WEBP — Max 10MB each
+              </p>
+            </div>
+            <div id="imagePreview" style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;"></div>
+          </div>
+
+          <!-- Item Details -->
+          <div class="form-card">
+            <h3>Item Details</h3>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="itemName">Item Name *</label>
+                <input type="text" id="itemName" placeholder="e.g. Ergonomic Office Chair" required>
+              </div>
+              <div class="form-group">
+                <label for="category">Category *</label>
+                <select id="category" required>
+                  <option value="">Select a category</option>
+                  <option value="fashion">Fashion</option>
+                  <option value="electronics">Electronics</option>
+                  <option value="home-living">Home & Living</option>
+                  <option value="hobbies">Hobbies</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="condition">Condition *</label>
+                <select id="condition" required>
+                  <option value="">Select condition</option>
+                  <option value="new">New / Unused</option>
+                  <option value="like-new">Like New</option>
+                  <option value="good">Good</option>
+                  <option value="fair">Fair</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="quantity">Quantity *</label>
+                <input type="number" id="quantity" min="1" placeholder="1" required>
+              </div>
+              <div class="form-group">
+                <label for="price">Price (₱) *</label>
+                <input type="number" id="price" min="0" placeholder="0.00" required>
+              </div>
+              <div class="form-group full">
+                <label for="description">Description</label>
+                <textarea id="description"
+                  placeholder="Describe the item, its history, and any relevant details..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location & Delivery -->
+          <div class="form-card">
+            <h3>Location & Delivery</h3>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="sellLocation">Location *</label>
+                <select id="sellLocation" required>
+                  <option value="">Select location</option>
+                  <option value="metro-manila">Metro Manila</option>
+                  <option value="cebu">Cebu</option>
+                  <option value="davao">Davao</option>
+                  <option value="pampanga">Pampanga</option>
+                  <option value="laguna">Laguna</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Delivery Option *</label>
+                <div class="delivery-options">
+                  <div class="delivery-option selected" onclick="selectDelivery(this, 'pickup')">
+                    <div class="opt-icon"><i data-lucide="map-pin" style="width:24px;height:24px;"></i></div>
+                    <p>Pickup Only</p>
+                  </div>
+                  <div class="delivery-option" onclick="selectDelivery(this, 'delivery')">
+                    <div class="opt-icon"><i data-lucide="truck" style="width:24px;height:24px;"></i></div>
+                    <p>Delivery Available</p>
+                  </div>
+                  <div class="delivery-option" onclick="selectDelivery(this, 'both')">
+                    <div class="opt-icon"><i data-lucide="check-circle" style="width:24px;height:24px;"></i></div>
+                    <p>Both Options</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:16px;justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="handleSaveDraft(event)">Save as Draft</button>
+            <button type="submit" class="btn btn-primary btn-lg">Publish Listing</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     PAGE 5: IMPACT DASHBOARD
+     ================================================================ -->
+  <div class="page" id="page-impact">
+    <div class="impact-hero">
+      <div class="container">
+        <h1>Environmental Impact Dashboard</h1>
+        <p>See how rePurpose is contributing to a circular economy across the Philippines.</p>
+      </div>
+    </div>
+    <div class="container" style="padding-bottom:80px;">
+      <div class="impact-stats-grid">
+        <div class="impact-stat-card">
+          <div class="stat-icon" style="background:var(--primary-50);color:var(--primary-600);"><i data-lucide="recycle"
+              style="width:26px;height:26px;"></i></div>
+          <div class="stat-value counter-impact" data-target="12400">0</div>
+          <div class="stat-label">Assets Recovered</div>
+        </div>
+        <div class="impact-stat-card">
+          <div class="stat-icon" style="background:var(--blue-50);color:var(--blue-600);"><i data-lucide="trash-2"
+              style="width:26px;height:26px;"></i></div>
+          <div class="stat-value counter-impact" data-target="340">0</div>
+          <div class="stat-label">Tons Diverted from Landfill</div>
+        </div>
+        <div class="impact-stat-card">
+          <div class="stat-icon" style="background:#fffbeb;color:var(--amber-500);"><i data-lucide="coins"
+              style="width:26px;height:26px;"></i></div>
+          <div class="stat-value counter-impact" data-target="48" data-prefix="₱" data-suffix="M">0</div>
+          <div class="stat-label">Earned by Sellers</div>
+        </div>
+        <div class="impact-stat-card">
+          <div class="stat-icon" style="background:var(--primary-50);color:var(--primary-600);"><i data-lucide="store"
+              style="width:26px;height:26px;"></i></div>
+          <div class="stat-value counter-impact" data-target="2100">0</div>
+          <div class="stat-label">Small Businesses Supported</div>
+        </div>
+      </div>
+
+      <div class="impact-charts-grid">
+        <div class="impact-chart-card">
+          <h3>Monthly Asset Recovery</h3>
+          <canvas id="impactBarChart" height="260"></canvas>
+        </div>
+        <div class="impact-chart-card">
+          <h3>Waste Diverted by Category</h3>
+          <canvas id="impactDonutChart" height="260"></canvas>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="impact-chart-card" style="margin-bottom:40px;">
+        <h3>Top Contributing Sellers</h3>
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Company</th>
+              <th>Assets Listed</th>
+              <th>Waste Diverted</th>
+              <th>Value Earned</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="rank-badge rank-1">1</span></td>
+              <td>Alex M.</td>
+              <td>1,240</td>
+              <td>42 tons</td>
+              <td>₱8.2M</td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge rank-2">2</span></td>
+              <td>Mia S.</td>
+              <td>890</td>
+              <td>31 tons</td>
+              <td>₱5.6M</td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge rank-3">3</span></td>
+              <td>Kevin P.</td>
+              <td>654</td>
+              <td>24 tons</td>
+              <td>₱4.1M</td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge rank-4">4</span></td>
+              <td>Lola B.</td>
+              <td>512</td>
+              <td>18 tons</td>
+              <td>₱3.4M</td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge rank-4">5</span></td>
+              <td>Gab R.</td>
+              <td>423</td>
+              <td>15 tons</td>
+              <td>₱2.8M</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Shop Cart</h3>
+      <button class="close-cart" id="closeCart"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart-msg">Your cart is empty.</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">₱0</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;">Checkout</button>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT MODAL ===== -->
+  <div class="modal-overlay" id="productModalOverlay">
+    <div class="product-modal">
+      <button class="close-modal" id="closeModal"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+      <div class="modal-content" id="modalContent">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN MODAL (Top-level for z-index) ===== -->
+  <div id="loginModalOverlay"
+    style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:9999;justify-content:center;align-items:center;">
+    <div
+      style="background:#fff;border-radius:12px;max-width:420px;width:90%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);">
+      <button onclick="hideLoginModal()"
+        style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:1.5rem;color:var(--gray-400);">&times;</button>
+      <div style="padding:40px;">
+        <div id="loginView">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">Welcome Back</h2>
+          <p style="color:var(--gray-500);margin-bottom:28px;font-size:.92rem;">Sign in to your rePurpose account</p>
+          <div id="loginError"
+            style="display:none;background:#fef2f2;color:#ef4444;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:.85rem;">
+          </div>
+          <form onsubmit="handleLogin(event)">
+            <div style="margin-bottom:16px;">
+              <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;">Email</label>
+              <input type="email" id="loginEmail" value="admin@gmail.com" required
+                style="width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.95rem;box-sizing:border-box;">
+            </div>
+            <div style="margin-bottom:24px;">
+              <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;">Password</label>
+              <input type="password" id="loginPassword" value="password123" required
+                style="width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.95rem;box-sizing:border-box;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Sign In</button>
+          </form>
+          <p style="text-align:center;margin-top:20px;font-size:.9rem;color:var(--gray-500);">Don't have an account? <a
+              href="javascript:void(0)" onclick="toggleAuthView('signup')"
+              style="color:var(--gray-900);font-weight:600;">Sign Up</a></p>
+        </div>
+
+        <div id="signupView" style="display:none;">
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">Create Account</h2>
+          <p style="color:var(--gray-500);margin-bottom:28px;font-size:.92rem;">Join the sustainable movement</p>
+          <div id="signupError"
+            style="display:none;background:#fef2f2;color:#ef4444;padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:.85rem;">
+          </div>
+          <form onsubmit="handleSignUp(event)">
+            <div style="margin-bottom:16px;">
+              <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;">Full Name</label>
+              <input type="text" id="signupName" placeholder="Juan Dela Cruz" required
+                style="width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.95rem;box-sizing:border-box;">
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;">Email</label>
+              <input type="email" id="signupEmail" placeholder="juan@example.com" required
+                style="width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.95rem;box-sizing:border-box;">
+            </div>
+            <div style="margin-bottom:24px;">
+              <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;">Password</label>
+              <input type="password" id="signupPassword" placeholder="••••••••" required
+                style="width:100%;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.95rem;box-sizing:border-box;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Create
+              Account</button>
+          </form>
+          <p style="text-align:center;margin-top:20px;font-size:.9rem;color:var(--gray-500);">Already have an account?
+            <a href="javascript:void(0)" onclick="toggleAuthView('login')"
+              style="color:var(--gray-900);font-weight:600;">Sign In</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aiModal" class="modal-overlay"
+    style="display:none;z-index:10001;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);">
+    <div class="modal-content"
+      style="max-width:420px;text-align:center;padding:40px 30px;background:#fff;border-radius:24px;box-shadow:var(--shadow-xl);">
+      <div id="aiScanning" style="display:block;">
+        <div class="ai-scanner-box" style="width:80px;height:80px;margin:0 auto 24px;position:relative;">
+          <div style="position:absolute;inset:0;border:4px solid var(--primary-100);border-radius:50%;"></div>
+          <div
+            style="position:absolute;inset:0;border:4px solid var(--primary-600);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;">
+          </div>
+          <i data-lucide="scan"
+            style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32px;height:32px;color:var(--primary-600);"></i>
+        </div>
+        <h2 style="margin-bottom:12px;font-size:1.5rem;font-weight:800;">rePurpose AI Verification</h2>
+        <p style="color:var(--gray-500);font-size:.9rem;line-height:1.5;margin-bottom:24px;">Our smart engine is
+          verifying your item authenticity, condition, and policy compliance...</p>
+
+        <div
+          style="background:var(--gray-50);padding:20px;border-radius:16px;text-align:left;border:1px solid var(--gray-100);">
+          <div id="check-img"
+            style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.9rem;font-weight:500;">
+            <i data-lucide="circle" style="width:16px;height:16px;color:var(--gray-300);"></i> Analyzing images...
+          </div>
+          <div id="check-desc"
+            style="display:flex;align-items:center;gap:12px;margin-bottom:12px;opacity:0.5;font-size:0.9rem;font-weight:500;">
+            <i data-lucide="circle" style="width:16px;height:16px;color:var(--gray-300);"></i> Scanning description...
+          </div>
+          <div id="check-policy"
+            style="display:flex;align-items:center;gap:12px;opacity:0.5;font-size:0.9rem;font-weight:500;">
+            <i data-lucide="circle" style="width:16px;height:16px;color:var(--gray-300);"></i> Policy check...
+          </div>
+        </div>
+      </div>
+      <div id="aiSuccess" style="display:none;">
+        <div
+          style="width:80px;height:80px;background:var(--primary-50);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;">
+          <i data-lucide="check-circle" style="width:40px;height:40px;color:var(--primary-600);"></i>
+        </div>
+        <h2 style="margin-bottom:12px;font-size:1.5rem;font-weight:800;">Verification Passed!</h2>
+        <p style="color:var(--gray-500);font-size:.9rem;line-height:1.5;">Your item is confirmed as secondhand and
+          within policy. It has been moved to <strong>Pending Approval</strong>.</p>
+        <button onclick="closeAIModal()" class="btn btn-primary"
+          style="width:100%;margin-top:24px;justify-content:center;padding:14px;">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
+
+</html>
