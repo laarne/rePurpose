@@ -1179,3 +1179,10 @@ window.handleFileUpload = handleFileUpload;
 window.selectDelivery = selectDelivery;
 window.filterDashboard = filterDashboard;
 window.closeAIModal = closeAIModal;
+
+function setSidebarActive(element) {
+  const links = document.querySelectorAll('#sidebarNav a');
+  links.forEach(link => link.classList.remove('active'));
+  element.classList.add('active');
+}
+window.setSidebarActive = setSidebarActive;

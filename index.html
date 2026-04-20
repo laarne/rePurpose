@@ -30,9 +30,6 @@
         <a href="#marketplace" data-page="marketplace">Marketplace</a>
         <a href="#sell" data-page="sell">Sell</a>
         <a href="#impact" data-page="impact">Sustainability</a>
-        <a href="#dashboard" onclick="filterDashboard('pending')" data-page="dashboard"
-          style="position:relative;">Pending <span id="topPendingBadge" class="badge-count"
-            style="display:none;position:absolute;top:-8px;right:-12px;background:var(--primary-600);color:white;padding:1px 5px;border-radius:10px;font-size:0.65rem;">0</span></a>
         <a href="#dashboard" data-page="dashboard">My Shop</a>
       </div>
       <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
@@ -412,23 +409,31 @@
           <h3 style="font-size:1rem;font-weight:700;margin-bottom:4px;">My Shop</h3>
           <p style="font-size:.82rem;color:var(--text-secondary);">Manage your listings</p>
         </div>
-        <nav class="sidebar-nav">
-          <a href="#" class="active"><span class="nav-icon"><i data-lucide="layout-dashboard"
-                style="width:18px;height:18px;"></i></span> Overview</a>
-          <a href="javascript:void(0)" onclick="filterDashboard('pending')" id="sidebarPendingTab"><span
-              class="nav-icon"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></span>
+        <nav class="sidebar-nav" id="sidebarNav">
+          <a href="javascript:void(0)" class="active" onclick="setSidebarActive(this); filterDashboard('active')"><span
+              class="nav-icon"><i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i></span>
+            Overview</a>
+          <a href="javascript:void(0)" onclick="setSidebarActive(this); filterDashboard('pending')"
+            id="sidebarPendingTab"><span class="nav-icon"><i data-lucide="shield-check"
+                style="width:18px;height:18px;"></i></span>
             Pending Verification</a>
-          <a href="#"><span class="nav-icon"><i data-lucide="package" style="width:18px;height:18px;"></i></span>
+          <a href="javascript:void(0)" onclick="setSidebarActive(this); filterDashboard('active')"><span
+              class="nav-icon"><i data-lucide="package" style="width:18px;height:18px;"></i></span>
             Inventory</a>
-          <a href="#"><span class="nav-icon"><i data-lucide="clipboard-list" style="width:18px;height:18px;"></i></span>
+          <a href="javascript:void(0)" onclick="setSidebarActive(this)"><span class="nav-icon"><i
+                data-lucide="clipboard-list" style="width:18px;height:18px;"></i></span>
             Orders</a>
-          <a href="#"><span class="nav-icon"><i data-lucide="trending-up" style="width:18px;height:18px;"></i></span>
+          <a href="javascript:void(0)" onclick="setSidebarActive(this)"><span class="nav-icon"><i
+                data-lucide="trending-up" style="width:18px;height:18px;"></i></span>
             Analytics</a>
-          <a href="#"><span class="nav-icon"><i data-lucide="message-square" style="width:18px;height:18px;"></i></span>
+          <a href="javascript:void(0)" onclick="setSidebarActive(this)"><span class="nav-icon"><i
+                data-lucide="message-square" style="width:18px;height:18px;"></i></span>
             Messages</a>
-          <a href="#"><span class="nav-icon"><i data-lucide="star" style="width:18px;height:18px;"></i></span>
+          <a href="javascript:void(0)" onclick="setSidebarActive(this)"><span class="nav-icon"><i data-lucide="star"
+                style="width:18px;height:18px;"></i></span>
             Reviews</a>
-          <a href="#"><span class="nav-icon"><i data-lucide="settings" style="width:18px;height:18px;"></i></span>
+          <a href="javascript:void(0)" onclick="setSidebarActive(this)"><span class="nav-icon"><i data-lucide="settings"
+                style="width:18px;height:18px;"></i></span>
             Settings</a>
         </nav>
       </aside>
